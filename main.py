@@ -17,7 +17,16 @@ EXCUSE = (
 )
 
 
+def check_one_sentence(text):
+    # The brief allows exactly one sentence: a single full stop, at the end.
+    if not text.endswith(".") or text.count(".") != 1:
+        raise ValueError("the excuse must be exactly one sentence")
+    if not 1 <= len(text) <= 280:
+        raise ValueError("the excuse must be 1 to 280 characters")
+
+
 def main():
+    check_one_sentence(EXCUSE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(EXCUSE + "\n")
